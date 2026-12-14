@@ -1,0 +1,24 @@
+{
+  "name": "Festa 4Cut · 스쿨 포토부스",
+  "short_name": "Festa 4Cut",
+  "description": "학교 축제에서 친구들과 함께 남기는 네 컷 사진",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f2",
+  "theme_color": "#faf8f2",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
