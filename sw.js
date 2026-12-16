@@ -1,4 +1,4 @@
-const CACHE_NAME = 'festa-4cut2-v20261216b';
+const CACHE_NAME = 'festa-4cut2-v20261216c';
 
 const PRECACHE_URLS = [
   './',
@@ -7,8 +7,8 @@ const PRECACHE_URLS = [
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
-  './assets/index-BGncb-JA.js?v=20261216b',
-  './assets/index-By6fJgb_.css?v=20261216b',
+  './assets/index-BGncb-JA.js?v=20261216c',
+  './assets/index-By6fJgb_.css?v=20261216c',
   './assets/white-718-BA7oUvao.png',
   './assets/white-728-CMXRSjh-.png',
   './assets/black-718-BV7XO-II.png',
