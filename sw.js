@@ -1,4 +1,4 @@
-const CACHE_NAME = 'festa-4cut2-v20261216e';
+const CACHE_NAME = 'festa-4cut2-v20261216f';
 
 const PRECACHE_URLS = [
   './',
@@ -7,8 +7,8 @@ const PRECACHE_URLS = [
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
-  './assets/index-BGncb-JA.js?v=20261216e',
-  './assets/index-By6fJgb_.css?v=20261216e',
+  './assets/index-BGncb-JA.js?v=20261216f',
+  './assets/index-By6fJgb_.css?v=20261216f',
   './assets/white-718-BA7oUvao.png',
   './assets/white-728-CMXRSjh-.png',
   './assets/black-718-BV7XO-II.png',
@@ -50,17 +50,27 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate') {
+  const isCodeOrDoc =
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.json');
+
+  if (isCodeOrDoc) {
     event.respondWith(
       fetch(req)
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+            const key = req.mode === 'navigate' ? './index.html' : req;
+            caches.open(CACHE_NAME).then((cache) => cache.put(key, copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+        .catch(() =>
+          caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))
+        )
     );
     return;
   }
@@ -68,15 +78,12 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
-      return caches.match(req, { ignoreSearch: true }).then((fuzzy) => {
-        if (fuzzy) return fuzzy;
-        return fetch(req).then((res) => {
-          if (res && res.ok && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
-          }
-          return res;
-        });
+      return fetch(req).then((res) => {
+        if (res && res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
       });
     })
   );
