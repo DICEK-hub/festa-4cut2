@@ -1,0 +1,83 @@
+const CACHE_NAME = 'festa-4cut2-v20261216b';
+
+const PRECACHE_URLS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png',
+  './assets/index-BGncb-JA.js?v=20261216b',
+  './assets/index-By6fJgb_.css?v=20261216b',
+  './assets/white-718-BA7oUvao.png',
+  './assets/white-728-CMXRSjh-.png',
+  './assets/black-718-BV7XO-II.png',
+  './assets/black-728-CmTqeQbt.png',
+  './assets/pink-718-U0Q0TRHC.png',
+  './assets/pink-728-DgBGQXeW.png',
+  './assets/blue-718-BHFXyy09.png',
+  './assets/blue-728-B0ToSuy5.png',
+  './assets/festival-718-BqVw8jkt.png',
+  './assets/festival-728-CyyL1Vj5.png',
+  './assets/festa-sample-1-Bo74gH-j.jpg',
+  './assets/festa-sample-2-CKTfjOHh.jpg',
+  './assets/festa-sample-3-iiQcm1cA.jpg',
+  './assets/festa-sample-4-B4LDEI2G.jpg'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return caches.match(req, { ignoreSearch: true }).then((fuzzy) => {
+        if (fuzzy) return fuzzy;
+        return fetch(req).then((res) => {
+          if (res && res.ok && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        });
+      });
+    })
+  );
+});
