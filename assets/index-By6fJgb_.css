@@ -10,3 +10,38 @@
 .sound-toggle:hover{background:#f0eae2}
 .sound-toggle[aria-pressed=true]{color:#6b6175;background:#f3eef6;border-color:#d8cfe0}
 .idle-banner{margin:0;padding:8px 16px;border-radius:999px;background:#fff1d6;border:1px solid #ebd09d;color:#5a3b08;font-size:.88rem;font-weight:800;text-align:center}
+
+/* Admin PIN & Settings Modals */
+.welcome-title-hold{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default}
+.admin-dialog{width:min(calc(100% - 28px),640px);max-height:calc(100svh - 32px);padding:0;overflow:hidden;border-radius:26px;background:#fcfaf5;border:1px solid #e4dcf0}
+.admin-pin-dialog{width:min(calc(100% - 28px),540px);padding:24px 26px 26px}
+.admin-settings-dialog[open]{display:flex;flex-direction:column}
+.admin-settings__wrap{display:flex;flex-direction:column;max-height:calc(100svh - 32px);min-height:0}
+.admin-dialog__header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.admin-settings__wrap .admin-dialog__header{padding:20px 24px 12px;margin-bottom:0;border-bottom:1px solid #ede6da;flex:none}
+.admin-dialog__header h2{margin:0;font-size:1.35rem;font-weight:900;letter-spacing:-.03em}
+.admin-pill-close{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid #d6cbe1;background:#fff;color:var(--ink);font-size:.9rem;font-weight:750}
+.admin-pill-close:hover{background:#f3ecfa}
+.admin-settings__body{overflow:auto;overscroll-behavior:contain;padding:16px 24px 24px;display:grid;gap:16px}
+.admin-dialog__desc{margin:0;color:#514958;font-size:.9rem;line-height:1.55;text-align:center}
+.admin-test-wrap{display:flex;justify-content:center}
+.admin-test-btn{min-height:48px;padding:10px 24px;font-size:.98rem}
+.admin-hint{margin:0;color:#62566c;font-size:.84rem;line-height:1.5;text-align:center}
+.admin-error{margin:8px 0 0;color:#b42318;font-size:.88rem;font-weight:750}
+.admin-group{margin:0;padding:14px 16px 16px;border:1px solid #e4dce9;border-radius:18px;background:#fffdf9;display:grid;gap:12px}
+.admin-group legend{margin:0 auto;padding:0 10px;font-size:.92rem;font-weight:850;color:#3d3347;text-align:center}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px}
+.admin-row__label{font-size:.94rem;font-weight:750;color:var(--ink)}
+.admin-input,.admin-select{min-height:42px;padding:6px 12px;border-radius:12px;border:1px solid #d5cce0;background:#fff;color:var(--ink);font:inherit;font-size:.94rem}
+.admin-input{width:min(55%,240px)}
+.admin-select{min-width:150px}
+.admin-checkbox{width:22px;height:22px;accent-color:var(--purple);cursor:pointer}
+.admin-slider-row{display:grid;grid-template-columns:76px minmax(0,1fr) 52px;align-items:center;gap:10px;min-height:36px}
+.admin-slider-row input[type=range]{width:100%;accent-color:var(--purple);cursor:pointer}
+.admin-slider-row output{text-align:right;font-size:.9rem;font-weight:750;color:#43384d;font-variant-numeric:tabular-nums}
+.admin-inline-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.admin-sub-btn{min-height:42px;padding:8px 18px;font-size:.88rem}
+.admin-submit{margin-top:16px;min-height:50px;min-width:200px}
+.admin-pin-change{display:grid;gap:10px;padding:12px 14px;border-radius:14px;background:#f5effc;border:1px solid #dfd3f2}
+.admin-footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.admin-footer-grid .session-button{width:100%;min-height:48px}
